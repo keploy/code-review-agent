@@ -13,6 +13,7 @@ An intelligent GitHub Action that provides automated, AI-powered code reviews on
 -   ✅ **Comprehensive Reviews**: Analyzes code for security, performance, best practices, and style.
 -   🚀 **Zero-Setup Ready**: Works out of the box with the standard `GITHUB_TOKEN`.
 
+## Usage
 
 ### Workflow Permissions
 
@@ -100,7 +101,8 @@ jobs:
 | `temperature` | ❌ | `0.2` | The creativity/randomness of the AI model (0.0 to 2.0). |
 | `ignore-patterns` | ❌ | `''` | Comma-separated list of file patterns to ignore (e.g., "*.md,dist/**"). |
 | `include-patterns` | ❌ | `''` | Comma-separated list of file patterns to force-include (overrides ignore). |
-See the [`action.yml`](https://github.com/keploy/code-review-agent/blob/init-proj/action.yml) file for a full list of inputs and their descriptions.
+
+See the [`action.yml`](action.yml) file for a full list of inputs and their descriptions.
 
 ## Contributing
 
