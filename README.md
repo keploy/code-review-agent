@@ -91,6 +91,17 @@ jobs:
 
 ## Inputs
 
+| Name | Required | Default | Description |
+|------|----------|---------|-------------|
+| `github-token` | ✅ | — | Required. The GITHUB_TOKEN secret. |
+| `model` | ❌ | `gpt-4o-mini` | The primary AI model to use (e.g., from GitHub Models). |
+| `ollama-model` | ❌ | `qwen2:7b` | The Ollama model to use as a fallback if the primary model fails. |
+| `use-ollama-fallback` | ❌ | `true` | Enable the Ollama fallback system. |
+| `max-tokens` | ❌ | `8000` | The token limit for smart diff prioritization. Diffs larger than this will be summarized. |
+| `temperature` | ❌ | `0.2` | The creativity/randomness of the AI model (0.0 to 2.0). |
+| `ignore-patterns` | ❌ | `''` | Comma-separated list of file patterns to ignore (e.g., "*.md,dist/**"). |
+| `include-patterns` | ❌ | `''` | Comma-separated list of file patterns to force-include (overrides ignore). |
+
 See the [`action.yml`](action.yml) file for a full list of inputs and their descriptions.
 
 ## Contributing
