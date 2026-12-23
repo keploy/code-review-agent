@@ -18,6 +18,10 @@ inputs:
     description: 'The Ollama model to use as a fallback if the primary model fails.'
     required: false
     default: 'qwen2:7b'
+  ollama-url:
+    description: 'Base URL of the Ollama server used for fallback reviews (for example, "http://my-ollama-server:11434").'
+    required: false
+    default: 'http://localhost:11434'
   use-ollama-fallback:
     description: 'Enable the Ollama fallback system.'
     required: false

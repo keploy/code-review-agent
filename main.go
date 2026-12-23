@@ -36,8 +36,8 @@ func run(logger *utils.Logger) error {
 	if err != nil {
 		return fmt.Errorf("failed to load configuration: %w", err)
 	}
-	logger.Info("Configuration loaded: Model=%s, MaxTokens=%d, OllamaFallback=%v",
-		cfg.Model, cfg.MaxTokens, cfg.UseOllamaFallback)
+	logger.Info("Configuration loaded: Model=%s, MaxTokens=%d, OllamaFallback=%v, OllamaURL=%s",
+		cfg.Model, cfg.MaxTokens, cfg.UseOllamaFallback, cfg.OllamaURL)
 
 	// Initialize clients
 	ghClient := github.NewClient(cfg.GitHubToken, cfg.RepoOwner, cfg.RepoName)
@@ -135,9 +135,9 @@ func tryGitHubModels(cfg *config.Config, diff string, logger *utils.Logger) (str
 }
 
 func tryOllamaFallback(ctx context.Context, cfg *config.Config, diff string, logger *utils.Logger) (string, error) {
-	logger.Info("🦙 Setting up Ollama with model %s", cfg.OllamaModel)
+	logger.Info("🦙 Setting up Ollama with model %s (server: %s)", cfg.OllamaModel, cfg.OllamaURL)
 
-	ollamaClient := reviewer.NewOllamaClient(cfg.OllamaModel)
+	ollamaClient := reviewer.NewOllamaClient(cfg.OllamaModel, cfg.OllamaURL)
 	defer ollamaClient.Cleanup()
 
 	// Setup Ollama (install, start service, pull model)

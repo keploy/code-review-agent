@@ -89,9 +89,34 @@ jobs:
           ignore-patterns: '*.md,*.lock,dist/**'
 ```
 
+### Custom Ollama Server URL
+
+By default, the Ollama fallback uses a local server at `http://localhost:11434`. To use Ollama on another host or in a container, set the `ollama-url` input:
+
+```yaml
+      - name: Run Smart AI Code Review
+        uses: keploy/code-review-agent@v1
+        with:
+          github-token: ${{ secrets.GH_TOKEN }}
+          ollama-model: 'qwen2:7b'
+          ollama-url: 'http://my-ollama-server:11434'
+```
+
+When `ollama-url` is not the default local server (`http://localhost:11434`), the action does not install or start Ollama on the runner. It checks that the given server is reachable and pulls the model through the Ollama API if the model is not already present.
+
+The URL must use `http` or `https` and include a host name. If the URL is malformed, or the server cannot be reached, the action fails with an error that names the configured URL.
+
 ## Inputs
 
 See the [`action.yml`](action.yml) file for a full list of inputs and their descriptions.
+
+Ollama inputs:
+
+| Input | Default | Description |
+|---|---|---|
+| `ollama-model` | `qwen2:7b` | Model used for the Ollama fallback review. |
+| `ollama-url` | `http://localhost:11434` | Base URL of the Ollama server. |
+| `use-ollama-fallback` | `true` | Enable or disable the Ollama fallback. |
 
 ## Contributing
 
